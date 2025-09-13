@@ -1,0 +1,51 @@
+﻿<Window x:Class="_06_09_lab2.Window1"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:_06_09_lab2"
+        mc:Ignorable="d"
+        Title="Window1" Height="450" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Name="tools" Width="150"/>
+            <ColumnDefinition Name="painting"/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Grid.Column="1" LastChildFill="True">
+            <InkCanvas Name="canvas">
+                <InkCanvas.DefaultDrawingAttributes>
+                    <DrawingAttributes x:Name="Main_brush" Color="Black" Height="5" Width="5" />
+                </InkCanvas.DefaultDrawingAttributes>
+            </InkCanvas>
+        </DockPanel>
+        <DockPanel LastChildFill="False">
+            <Slider x:Name="size" DockPanel.Dock="Bottom" RenderTransformOrigin="0.5,0.5" Grid.Column="0"
+                    Width="150" Height="150"
+                    Minimum="1" Maximum="50"
+                    Value="5"
+                    ValueChanged="size_ValueChanged">
+                <Slider.RenderTransform>
+                    <TransformGroup>
+                        <ScaleTransform/>
+                        <SkewTransform/>
+                        <RotateTransform Angle="-90"/>
+                        <TranslateTransform/>
+                    </TransformGroup>
+                </Slider.RenderTransform>
+            </Slider>
+            <ComboBox x:Name="colours" DockPanel.Dock="Top" Height="40" SelectedIndex="2" SelectionChanged="colours_SelectionChanged">
+                <ComboBoxItem x:Name="bred" Content="Красный"/>
+                <ComboBoxItem x:Name="bgreen" Content="Зелёный"/>
+                <ComboBoxItem x:Name="bblack" Content="Чёрный"/>
+            </ComboBox>
+            <Menu Name="mode" DockPanel.Dock="Top" Height="40" BorderBrush="Navy" BorderThickness="1">
+                <MenuItem Header="Режим" Height="39" Width="151">
+                    <RadioButton GroupName="modes" Content="Кисть" Click="Brush_choose" IsChecked="True"/>
+                    <RadioButton GroupName="modes" Content="Ластик" Click="Eraser_choose"/>
+                    <RadioButton GroupName="modes" Content="Удаление элементов" Click="Delete_choose"/>
+                </MenuItem>
+            </Menu>
+        </DockPanel>
+        
+    </Grid>
+</Window>
